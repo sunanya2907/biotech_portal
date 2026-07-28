@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Biotech Park</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            /* Deep slate blue/grey gradient background */
+            background: linear-gradient(135deg, #162432 0%, #101923 100%); 
+            margin: 0; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        :root {
+            --main-yellow: #f4c561;
+            --dark-card: #1d2b38;
+            --text-grey: #9ba4b1;
+        }
+
+        /* --- DECORATIVE BACKGROUND BLURS --- */
+        .bg-shape-1 {
+            position: absolute; width: 450px; height: 450px; 
+            background: rgba(244, 197, 97, 0.05); border-radius: 50%; 
+            top: -100px; right: 5%; filter: blur(80px); z-index: -1;
+        }
+        .bg-shape-2 {
+            position: absolute; width: 350px; height: 350px; 
+            background: rgba(255, 255, 255, 0.03); border-radius: 50%; 
+            bottom: -50px; left: -100px; filter: blur(60px); z-index: -1;
+        }
+
+        /* --- LEFT SIDE: CONTENT --- */
+        .icon-top {
+            width: 55px; height: 55px;
+            background-color: var(--main-yellow);
+            color: #101923;
+            border-radius: 14px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+        .auth-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 13px; font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .main-heading { font-size: 40px; font-weight: 800; margin-bottom: 15px; }
+        .sub-heading { color: var(--text-grey); font-size: 15px; line-height: 1.6; margin-bottom: 40px; max-width: 90%; }
+
+        /* Feature Blocks */
+        .feature-block {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px 20px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            display: flex; align-items: flex-start; gap: 15px;
+            transition: 0.3s;
+        }
+        .feature-block:hover { background: rgba(255, 255, 255, 0.08); }
+        .feature-icon { color: var(--main-yellow); font-size: 20px; margin-top: 2px; }
+        .feature-text h5 { font-size: 15px; font-weight: 700; margin: 0 0 4px 0; color: #fff; }
+        .feature-text p { font-size: 13px; color: var(--text-grey); margin: 0; }
+
+        /* --- RIGHT SIDE: FORM CARD --- */
+        .login-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 45px 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            color: #101923;
+        }
+        .login-card-icon {
+            width: 60px; height: 60px;
+            background-color: #1a2530;
+            color: var(--main-yellow);
+            border-radius: 16px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 28px;
+            margin: 0 auto 20px auto;
+        }
+        .login-card h3 { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 8px; }
+        .login-card p.subtitle { font-size: 13px; color: #666; text-align: center; margin-bottom: 35px; }
+
+        /* Inputs */
+        .form-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #101923; }
+        .input-wrapper {
+            display: flex; align-items: center;
+            border: 1px solid #e0e4e8;
+            border-radius: 10px;
+            padding: 12px 16px;
+            background-color: #fbfbfc;
+            margin-bottom: 20px;
+        }
+        .input-wrapper i { color: var(--main-yellow); font-size: 16px; width: 25px; }
+        .input-wrapper input {
+            border: none; background: transparent; outline: none;
+            width: 100%; font-size: 14px; color: #333;
+        }
+        .input-wrapper input::placeholder { color: #adb5bd; }
+
+        /* Checkbox & Link */
+        .form-check-label { font-size: 13px; color: #666; font-weight: 500; }
+        .forgot-link { font-size: 13px; color: #101923; font-weight: 700; text-decoration: none; }
+        .forgot-link:hover { text-decoration: underline; }
+
+        /* Buttons & Alerts */
+        .btn-secure {
+            background-color: #1a2530; color: #ffffff;
+            width: 100%; padding: 14px;
+            border-radius: 10px; border: none;
+            font-weight: 700; font-size: 15px;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            margin-top: 10px; transition: 0.3s;
+        }
+        .btn-secure:hover { background-color: #101923; color: white; }
+        
+        .auth-alert {
+            background-color: #fcf1d8;
+            color: #9c6c0b;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px; font-weight: 700;
+            margin-top: 20px;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background blurry shapes -->
+    <div class="bg-shape-1"></div>
+    <div class="bg-shape-2"></div>
+
+    <div class="container py-5">
+        <div class="row align-items-center justify-content-between g-5">
+            
+            <!-- LEFT COLUMN -->
+            <div class="col-lg-6 pe-lg-5">
+                <div class="icon-top">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div class="auth-badge">
+                    <i class="fa-solid fa-lock"></i> Authorized Access Only
+                </div>
+                
+                <h1 class="main-heading">Admin Control Panel</h1>
+                <p class="sub-heading">Manage sessions, courses, students, document verification, payment status and admission workflow from a secure dashboard.</p>
+                
+                <!-- Feature 1 -->
+                <div class="feature-block">
+                    <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="feature-text">
+                        <h5>Session & Course Management</h5>
+                        <p>Manage sessions and course details easily.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-block">
+                    <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="feature-text">
+                        <h5>Student Management</h5>
+                        <p>Create credentials and monitor admissions.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-block">
+                    <div class="feature-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <div class="feature-text">
+                        <h5>Verification & Payment</h5>
+                        <p>Verify documents and track transactions securely.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN (Form) -->
+            <div class="col-lg-5">
+                <div class="login-card">
+                    <div class="login-card-icon">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+                    <h3>Admin Login</h3>
+                    <p class="subtitle">Enter your admin credentials to continue.</p>
+
+                    <!-- Form begins -->
+                    <form action="{% url 'admin_dashboard' %}" method="POST">
+                        {% csrf_token %}
+                        <!-- Username -->
+                        <label class="form-label">Admin Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" placeholder="Enter admin username" required>
+                        </div>
+
+                        <!-- Password -->
+                        <label class="form-label">Admin Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-key"></i>
+                            <input type="password" placeholder="Enter admin password" required>
+                        </div>
+
+                        <!-- Options Row -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+                            <div class="form-check">
+                                <input class="form-check-input shadow-none" type="checkbox" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-secure">
+                            <i class="fa-solid fa-arrow-right-to-bracket"></i> Secure Login
+                        </button>
+                    </form>
+
+                    <!-- Bottom Alert -->
+                    <div class="auth-alert">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Authorized administrators only.
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

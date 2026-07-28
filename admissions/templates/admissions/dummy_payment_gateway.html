@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment Gateway | Biotech Park</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #eaf3f0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+        .checkout-card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            width: 100%; 
+            max-width: 420px; 
+        }
+        .header-title { text-align: center; margin-bottom: 25px; }
+        .header-title h2 { margin: 0; font-size: 22px; font-weight: 800; color: #111; }
+        .header-title p { margin: 5px 0 0 0; font-size: 12px; color: #666; }
+        
+        .amount-banner { 
+            background-color: #1fa299; 
+            color: white; 
+            padding: 15px; 
+            border-radius: 10px; 
+            font-weight: 600; 
+            font-size: 18px; 
+            text-align: center;
+            margin-bottom: 25px; 
+        }
+
+        /* Menu Options Screen */
+        #selection-screen p { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 15px; }
+        .payment-methods { display: flex; flex-direction: column; gap: 12px; }
+        .method-btn { 
+            padding: 16px 20px; 
+            border: 1px solid #e1e8e5; 
+            border-radius: 10px; 
+            background: white; 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 15px; 
+            font-weight: 500; 
+            color: #111;
+            cursor: pointer; 
+            transition: 0.3s; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+        }
+        .method-btn i.fa-solid, .method-btn i.fa-regular, .method-btn i.fa-brands { font-size: 18px; color: #1fa299; width: 30px; text-align: left; }
+        .method-btn:hover { border-color: #1fa299; background: #f8fbfb; transform: translateY(-2px); }
+
+        /* Hidden Forms */
+        .payment-form { display: none; animation: fadeIn 0.4s ease; }
+        .payment-form.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .btn-back { 
+            background: none; 
+            border: none; 
+            color: #666; 
+            cursor: pointer; 
+            margin-bottom: 20px; 
+            font-weight: 500; 
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            padding: 0;
+            transition: 0.3s;
+        }
+        .btn-back:hover { color: #1fa299; }
+        
+        /* Inputs */
+        .form-control { 
+            width: 100%; 
+            padding: 14px; 
+            border: 1px solid #e1e8e5; 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            font-family: 'Poppins', sans-serif; 
+            box-sizing: border-box; 
+            font-size: 14px;
+        }
+        .form-control:focus { outline: none; border-color: #1fa299; }
+        .row { display: flex; gap: 15px; }
+        .row .form-control { flex: 1; }
+
+        .btn-submit { 
+            width: 100%; 
+            background: #0f523f; 
+            color: white; 
+            border: none; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-size: 15px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            font-family: 'Poppins', sans-serif; 
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background: #166b53; }
+    </style>
+</head>
+<body>
+
+    <div class="checkout-card">
+        <div class="header-title">
+            <h2>Secure Checkout</h2>
+            <p>Complete your payment for Biotech Park</p>
+        </div>
+
+        <div class="amount-banner">Amount Payable: ₹ 345</div>
+
+        <!-- SCREEN 1: THE MENU -->
+        <div id="selection-screen">
+            <p>Select Payment Method</p>
+            <div class="payment-methods">
+                <button class="method-btn" onclick="showForm('card-form')">
+                    <div><i class="fa-regular fa-credit-card"></i> Credit / Debit Card</div> 
+                    <i class="fa-solid fa-chevron-right" style="color: #ccc; font-size: 14px;"></i>
+                </button>
+                
+                <button class="method-btn" onclick="showForm('upi-form')">
+                    <div><i class="fa-brands fa-google-pay"></i> UPI (GPay, PhonePe)</div> 
+                    <i class="fa-solid fa-chevron-right" style="color: #ccc; font-size: 14px;"></i>
+                </button>
+                
+                <button class="method-btn" onclick="showForm('net-banking-form')">
+                    <div><i class="fa-solid fa-building-columns"></i> Net Banking</div> 
+                    <i class="fa-solid fa-chevron-right" style="color: #ccc; font-size: 14px;"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: CARD FORM -->
+        <div id="card-form" class="payment-form">
+            <button class="btn-back" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i> Back to options</button>
+            <!-- UPDATED LINK HERE -->
+            <form action="{% url 'dummy_payment_otp' %}">
+                <input type="text" class="form-control" placeholder="Cardholder Name" required>
+                <input type="text" class="form-control" placeholder="Card Number (e.g., 4111 1111 1111 1111)" required>
+                <div class="row">
+                    <input type="text" class="form-control" placeholder="MM/YY" required>
+                    <input type="password" class="form-control" placeholder="CVV" required>
+                </div>
+                <button type="submit" class="btn-submit">Proceed to Pay ₹ 345</button>
+            </form>
+        </div>
+
+        <!-- SCREEN 3: UPI FORM -->
+        <div id="upi-form" class="payment-form">
+            <button class="btn-back" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i> Back to options</button>
+            <!-- UPDATED LINK HERE -->
+            <form action="{% url 'dummy_payment_otp' %}">
+                <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Enter your UPI ID to receive a payment request on your app.</p>
+                <input type="text" class="form-control" placeholder="e.g., username@upi" required>
+                <button type="submit" class="btn-submit">Verify & Pay ₹ 345</button>
+            </form>
+        </div>
+        
+        <!-- SCREEN 4: NET BANKING FORM -->
+        <div id="net-banking-form" class="payment-form">
+            <button class="btn-back" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i> Back to options</button>
+            <!-- UPDATED LINK HERE -->
+            <form action="{% url 'dummy_payment_otp' %}">
+                <select class="form-control" required>
+                    <option value="" disabled selected>Select your Bank</option>
+                    <option>State Bank of India</option>
+                    <option>HDFC Bank</option>
+                    <option>ICICI Bank</option>
+                    <option>Axis Bank</option>
+                    <option>Punjab National Bank</option>
+                </select>
+                <button type="submit" class="btn-submit">Proceed to Pay ₹ 345</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        function showForm(formId) {
+            document.getElementById('selection-screen').style.display = 'none';
+            document.querySelectorAll('.payment-form').forEach(f => f.classList.remove('active'));
+            document.getElementById(formId).classList.add('active');
+        }
+
+        function goBack() {
+            document.querySelectorAll('.payment-form').forEach(f => f.classList.remove('active'));
+            document.getElementById('selection-screen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biotech Park Admission Portal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* Base & Variables */
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+        a { text-decoration: none; }
+
+        :root {
+            --dark-green: #0a2115; --main-yellow: #f4c561; --yellow-hover: #e0b04c;
+            --text-dark: #1a3326; --card-green: #114a31; --gradient-start: #185a3d;
+            --gradient-end: #30865b; --blue-gradient-start: #006ebc; --blue-gradient-end: #00965e;
+        }
+
+        /* --- TOP BAR & NAVBAR --- */
+        .top-bar { background-color: var(--dark-green); color: #fff; font-size: 13px; padding: 10px 0; }
+        .top-bar span { margin-left: 20px; }
+        
+        .navbar-custom { background-color: #ffffff; padding: 15px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); position: relative; z-index: 20; }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { background-color: #1b6545; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 18px; }
+        .logo-text { display: flex; flex-direction: column; color: var(--text-dark); line-height: 1.2; }
+        .logo-text strong { font-size: 20px; font-weight: 700; }
+        .logo-text small { font-size: 11px; color: #666; font-weight: 500; }
+        
+        .nav-links { display: flex; align-items: center; gap: 25px; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--text-dark); font-weight: 600; font-size: 15px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--main-yellow); }
+        .btn-nav-login { background-color: var(--main-yellow); color: var(--text-dark) !important; padding: 10px 25px; border-radius: 30px; font-weight: 700; }
+        .btn-nav-login:hover { background-color: var(--yellow-hover); }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            background: linear-gradient(110deg, var(--gradient-start) 0%, var(--gradient-end) 100%); 
+            padding: 80px 0; /* OVERLAP FIX: Removed the massive bottom padding */
+            color: white; 
+        }
+        .hero-badge { display: inline-block; background-color: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255,255,255,0.3); padding: 8px 20px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 25px; }
+        .hero h1 { font-size: clamp(36px, 4vw, 52px); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero p { font-size: 16px; line-height: 1.6; margin-bottom: 40px; opacity: 0.9; }
+        .btn-main-login { background-color: var(--main-yellow); color: var(--text-dark); padding: 12px 30px; border-radius: 30px; font-weight: 700; transition: 0.3s; }
+        .btn-main-login:hover { background-color: var(--yellow-hover); color: var(--text-dark); }
+        .btn-admin { background-color: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.5); padding: 12px 30px; border-radius: 30px; font-weight: 600; transition: 0.3s; }
+        .btn-admin:hover { background-color: rgba(255, 255, 255, 0.1); border-color: white; color: white; }
+        
+        .hero-workflow-box { background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 15px; padding: 30px; backdrop-filter: blur(5px); height: 100%; }
+        .hero-workflow-box h2 { font-size: 24px; font-weight: 700; margin-bottom: 25px; }
+        .workflow-item { background-color: rgba(255, 255, 255, 0.15); padding: 15px; border-radius: 10px; margin-bottom: 12px; display: flex; align-items: center; gap: 15px; font-weight: 500; font-size: 15px; }
+        .workflow-num { background-color: var(--main-yellow); color: var(--text-dark); min-width: 28px; height: 28px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 14px; }
+
+        /* --- STATS GAP BANNER --- */
+        .stats-wrapper {
+            margin-top: 50px; /* OVERLAP FIX: Positive margin creates the clean white gap */
+            position: relative;
+            z-index: 10;
+            margin-bottom: 80px; 
+        }
+        .stats-container { 
+            background-color: var(--card-green); border-radius: 15px; padding: 40px 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); 
+        }
+        .stat-item { color: white; margin-bottom: 15px; }
+        .stat-item h3 { color: var(--main-yellow); font-size: clamp(28px, 3vw, 36px); font-weight: 800; margin-bottom: 5px; }
+
+        /* --- SECTION HEADERS --- */
+        .section-header span { color: #d49c25; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 5px; }
+        .section-header h2 { color: var(--text-dark); font-size: clamp(28px, 3vw, 38px); font-weight: 800; margin-bottom: 40px; }
+        
+        /* --- GENERIC CARD STYLES --- */
+        .custom-card { background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06); transition: all 0.3s ease; cursor: pointer; height: 100%; }
+        .custom-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .custom-card img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .custom-card:hover img { transform: scale(1.08); }
+        .custom-card h5 { color: var(--text-dark); text-align: center; padding: 20px 10px; font-size: 17px; font-weight: 700; margin: 0; }
+        
+        .news-card p { padding: 20px; font-size: 15px; font-weight: 600; color: var(--text-dark); margin: 0; }
+
+        /* --- ABOUT SECTION --- */
+        .about-section { background: linear-gradient(90deg, var(--blue-gradient-start) 0%, var(--blue-gradient-end) 100%); padding: 80px 0; color: white; margin-bottom: 80px; }
+        .about-badge { display: inline-block; border: 1px solid rgba(255,255,255,0.4); padding: 8px 25px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 20px; background: rgba(255,255,255,0.1); }
+        .about-video { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.2); transition: transform 0.3s; cursor: pointer; height: 100%; min-height: 400px; }
+        .about-video:hover { transform: scale(1.02); }
+        .about-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: red; font-size: 24px; transition: 0.3s; }
+        .about-video:hover .play-button { transform: translate(-50%, -50%) scale(1.1); }
+
+        /* --- MENTORS --- */
+        .mentor-card { background-color: white; border-radius: 12px; padding: 30px 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer; height: 100%; }
+        .mentor-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .mentor-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #e9ecef; margin-bottom: 20px; transition: 0.3s; }
+        .mentor-card:hover img { border-color: var(--main-yellow); }
+        .mentor-card h4 { color: #1b6545; font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+
+        /* --- SERVICES --- */
+        .service-item { background-color: white; padding: 20px 30px; border-radius: 10px; margin-bottom: 15px; font-weight: 700; font-size: 17px; color: var(--text-dark); box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid #f0f0f0; transition: 0.3s; cursor: default; }
+        .service-item:hover { transform: translateX(10px); border-color: var(--main-yellow); }
+        .services-image { border-radius: 20px; overflow: hidden; height: 100%; min-height: 400px; }
+        .services-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; cursor: pointer; }
+        .services-image:hover img { transform: scale(1.05); }
+
+        /* --- GRADIENT SECTIONS --- */
+        .gradient-section { background: linear-gradient(90deg, var(--blue-gradient-start) 0%, var(--blue-gradient-end) 100%); padding: 80px 0; margin-bottom: 80px; }
+        .gradient-section .section-header h2 { color: white; }
+        .gradient-section .section-header span { color: var(--main-yellow); }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar d-none d-md-block">
+        <div class="container d-flex justify-content-between">
+            <div><i class="fa-solid fa-building-columns"></i> Biotech Park Admission Portal</div>
+            <div>
+                <span><i class="fa-solid fa-envelope"></i> info@biotechpark.org.in</span>
+                <span><i class="fa-solid fa-phone"></i> +91-0000000000</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-custom">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <a href="/" class="logo-container">
+                <div class="logo-icon"><i class="fa-solid fa-seedling"></i></div>
+                <div class="logo-text"><strong>Biotech Park</strong><small>Online Admission Portal</small></div>
+            </a>
+            <ul class="nav-links d-none d-lg-flex">
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'courses' %}">Courses</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'login' %}" class="btn-nav-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6">
+                    <div class="hero-badge"><i class="fa-solid fa-seedling"></i> Admission Open 2026-27</div>
+                    <h1>Biotech Park Online<br>Admission Portal</h1>
+                    <p class="fs-6">A secure, modern and premium admission platform for student registration, document verification, course enrollment and fee payment tracking.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'login' %}" class="btn-main-login text-decoration-none"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
+                        <a href="/admin/" class="btn-admin text-decoration-none"><i class="fa-solid fa-lock"></i> Admin Portal</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-workflow-box">
+                        <h2>Admission Workflow</h2>
+                        <div class="workflow-item"><div class="workflow-num">1</div><div>Student credentials issued by admin</div></div>
+                        <div class="workflow-item"><div class="workflow-num">2</div><div>Student fills basic information</div></div>
+                        <div class="workflow-item"><div class="workflow-num">3</div><div>Documents are uploaded securely</div></div>
+                        <div class="workflow-item"><div class="workflow-num">4</div><div>Admin verifies application details</div></div>
+                        <div class="workflow-item mb-0"><div class="workflow-num">5</div><div>Fee payment and enrollment completion</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BANNER -->
+    <div class="container stats-wrapper">
+        <div class="stats-container row text-center gy-4 mx-0">
+            <div class="col-6 col-md-3 stat-item"><h3>100%</h3><p class="mb-0">Online Process</p></div>
+            <div class="col-6 col-md-3 stat-item"><h3>Secure</h3><p class="mb-0">Student Login</p></div>
+            <div class="col-6 col-md-3 stat-item"><h3>Fast</h3><p class="mb-0">Verification</p></div>
+            <div class="col-6 col-md-3 stat-item"><h3>Track</h3><p class="mb-0">Payment Status</p></div>
+        </div>
+    </div>
+
+    <!-- FACILITIES -->
+    <section class="container mb-5 pb-5">
+        <div class="section-header text-center">
+            <span>Facilities</span>
+            <h2>We Cover The Whole Spectrum</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="custom-card"><img src="https://picsum.photos/seed/mountains/400/300"><h5>Modern Infrastructure</h5></div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="custom-card"><img src="https://picsum.photos/seed/hall/400/300"><h5>Hi-Tech Laboratories</h5></div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="custom-card"><img src="https://picsum.photos/seed/desert/400/300"><h5>Skill Development</h5></div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="custom-card"><img src="https://picsum.photos/seed/people/400/300"><h5>Clean Environment</h5></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6">
+                    <div class="about-badge">About Biotech Park</div>
+                    <h2 class="display-5 fw-bold mb-4">Functional Biotech Park In North India</h2>
+                    <p class="fs-6">Bio Tech Park, Lucknow is a premier research and training centre dedicated to biotechnology, agriculture, healthcare and scientific advancement. This admission portal makes training programme enrollment smooth, transparent and fully trackable.</p>
+                    <a href="{% url 'login' %}" class="btn-main-login text-decoration-none d-inline-flex mt-3">Login</a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-video">
+                        <img src="https://picsum.photos/seed/valley/800/600" alt="Video Thumbnail">
+                        <div class="play-button"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP MENTORS -->
+    <section class="container mb-5 pb-5">
+        <div class="section-header text-start">
+            <span>Leadership</span>
+            <h2>Our Mentors</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="mentor-card">
+                    <img src="https://biotechpark.softproindia.in/Content/images/Govermer.jpg">
+                    <h4>Smt. Anandiben Patel</h4><p class="mb-0 text-muted small">Hon'ble Governor<br>Uttar Pradesh</p>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="mentor-card">
+                    <img src="https://biotechpark.softproindia.in/Content/images/yogiji.jpg">
+                    <h4>Shri Yogi Adityanath</h4><p class="mb-0 text-muted small">Hon'ble Chief Minister<br>Uttar Pradesh</p>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="mentor-card">
+                    <img src="https://biotechpark.softproindia.in/Content/images/Minister2.jpg">
+                    <h4>Shri Anil Kumar</h4><p class="mb-0 text-muted small">Hon'ble Cabinet Minister<br>DST, GoUP</p>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="mentor-card">
+                    <img src="https://biotechpark.softproindia.in/Content/images/Prof%20JP%20Pandey.jpg">
+                    <h4>Prof. J. P. Pandey</h4><p class="mb-0 text-muted small">CEO, Biotech Park Lucknow</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGRICULTURE SERVICES -->
+    <section class="container mb-5 pb-5">
+        <div class="row align-items-stretch gy-5">
+            <div class="col-lg-6 d-flex flex-column justify-content-center">
+                <div class="section-header text-start mb-4">
+                    <span>Services</span>
+                    <h2>Agriculture Services Industry</h2>
+                </div>
+                <div class="service-item">1. Agriculture & Health</div>
+                <div class="service-item">2. Chemical & Metrical</div>
+                <div class="service-item">3. Soil Analysis</div>
+                <div class="service-item mb-0">4. Soil Tillage</div>
+            </div>
+            <div class="col-lg-6">
+                <div class="services-image">
+                    <img src="https://picsum.photos/seed/bridge/600/500" alt="Bridge Infrastructure">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEARCH PROJECT -->
+    <section class="gradient-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span>Research</span>
+                <h2>Biotech Award Winning Research Project</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-lg-3"><div class="custom-card"><img src="https://picsum.photos/seed/city/400/300"></div></div>
+                <div class="col-12 col-sm-6 col-lg-3"><div class="custom-card"><img src="https://picsum.photos/seed/clouds/400/300"></div></div>
+                <div class="col-12 col-sm-6 col-lg-3"><div class="custom-card"><img src="https://picsum.photos/seed/food/400/300"></div></div>
+                <div class="col-12 col-sm-6 col-lg-3"><div class="custom-card"><img src="https://picsum.photos/seed/van/400/300"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST NEWS -->
+    <section class="container mb-5 pb-5">
+        <div class="section-header text-start">
+            <span>Updates</span>
+            <h2>Latest News And Updates</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="custom-card news-card"><img src="https://picsum.photos/seed/bird/400/300"><p>Workshop and training activities for biotechnology students.</p></div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="custom-card news-card"><img src="https://picsum.photos/seed/field/400/300"><p>Students visited Biotech Park and interacted with incubatees.</p></div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="custom-card news-card"><img src="https://picsum.photos/seed/dogs/400/300"><p>Research programme launched in advanced biotechnology area.</p></div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="custom-card news-card"><img src="https://picsum.photos/seed/sky/400/300"><p>New skill development programme admission is now open.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAINING PROGRAMME -->
+    <section class="gradient-section mb-0 pb-5">
+        <div class="container">
+            <div class="section-header text-start">
+                <span>Programme</span>
+                <h2>Training Programme For Students</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="custom-card"><img src="https://picsum.photos/seed/arches/400/300"><h5>Biodiesel - Production Testing</h5></div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="custom-card"><img src="https://picsum.photos/seed/dune/400/300"><h5>Bioinformatics</h5></div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="custom-card"><img src="https://picsum.photos/seed/vinyl/400/300"><h5>Industrial Biotechnology</h5></div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="custom-card"><img src="https://picsum.photos/seed/pier/400/300"><h5>Microbiology</h5></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS Script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

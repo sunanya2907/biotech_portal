@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Biotech Park Admission Portal</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #1a7555;
+            --dark-green: #0a402d;
+            --light-mint: #f0f9f6;
+            --yellow-main: #f5c563;
+            --text-dark: #1b2925;
+            --text-gray: #6b7c77;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-mint);
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; transition: 0.3s; }
+
+        /* --- TOPBAR & NAVBAR --- */
+        .topbar { background-color: #0d2b20; color: #a1b8b0; font-size: 11px; padding: 6px 0; }
+        .topbar .text-white { color: #fff !important; }
+        
+        .navbar { background-color: white; padding: 15px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .brand-icon { width: 35px; height: 35px; background-color: var(--primary-green); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 16px; margin-right: 10px; }
+        .brand-text h1 { font-size: 18px; font-weight: 800; margin: 0; color: var(--text-dark); line-height: 1.1; }
+        .brand-text p { font-size: 10px; color: var(--text-gray); margin: 0; }
+        
+        .nav-link { color: var(--text-dark); font-weight: 600; font-size: 14px; margin: 0 10px; }
+        .nav-link:hover, .nav-link.active { color: var(--primary-green); }
+        
+        .btn-nav-login { background-color: var(--yellow-main); color: #000; font-weight: 700; border-radius: 25px; padding: 8px 25px; font-size: 14px; box-shadow: 0 4px 10px rgba(245, 197, 99, 0.3); border: none; }
+        .btn-nav-login:hover { background-color: #e3b352; color: #000; transform: translateY(-1px); }
+
+        /* --- HERO SECTION --- */
+        .about-hero { background-color: var(--primary-green); padding: 70px 0; color: white; }
+        .hero-badge { display: inline-block; border: 1px solid rgba(255,255,255,0.4); border-radius: 30px; padding: 6px 20px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+        .about-hero h1 { font-size: 38px; font-weight: 800; margin-bottom: 12px; }
+        .about-hero p { font-size: 15px; color: rgba(255,255,255,0.85); font-weight: 400; }
+
+        /* --- CONTENT SECTION --- */
+        .about-section { padding: 60px 0 80px 0; }
+        
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            height: 100%;
+        }
+
+        .info-card h3 { font-size: 22px; font-weight: 800; color: var(--text-dark); margin-bottom: 20px; }
+        .info-card p { font-size: 13px; color: var(--text-gray); line-height: 1.7; margin-bottom: 15px; }
+
+        /* Workflow List */
+        .workflow-list { list-style: none; padding: 0; margin: 0; }
+        .workflow-list li {
+            font-size: 13px;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        /* --- FOOTER --- */
+        .footer { background-color: var(--dark-green); color: white; padding: 60px 0 20px 0; }
+        .footer-logo { width: 40px; height: 40px; background-color: var(--yellow-main); color: var(--dark-green); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 18px; margin-bottom: 15px; }
+        .footer h5 { font-size: 18px; font-weight: 800; margin-bottom: 15px; color: white; }
+        .footer p { font-size: 13px; color: #a1b8b0; line-height: 1.6; }
+        
+        .footer-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; color: white; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #a1b8b0; font-size: 13px; font-weight: 500; }
+        .footer-links a:hover { color: var(--yellow-main); }
+        
+        .contact-info li { display: flex; align-items: center; gap: 10px; color: #a1b8b0; font-size: 13px; margin-bottom: 12px; }
+        .contact-info i { color: var(--yellow-main); font-size: 14px; }
+        
+        .footer-bottom { text-align: center; font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div><i class="fa-solid fa-building-columns me-2 text-white"></i> Biotech Park Admission Portal</div>
+            <div class="d-flex gap-4">
+                <div><i class="fa-solid fa-envelope me-1 text-white"></i> info@biotechpark.org.in</div>
+                <div><i class="fa-solid fa-phone me-1 text-white"></i> +91-0000000000</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+                <div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>
+                <div class="brand-text">
+                    <h1>Biotech Park</h1>
+                    <p>Online Admission Portal</p>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+    <!-- Change mx-auto to ms-auto, and add align-items-center -->
+    <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 gap-3 me-3">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'courses' %}">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <a href="{% url 'student_login' %}" class="btn btn-nav-login">Login</a>
+</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-badge">About Portal</div>
+            <h1>About Biotech Park Admission Portal</h1>
+            <p>A secure online admission system for registration, verification, fee tracking and enrollment.</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="row g-4">
+                
+                <!-- Our Purpose -->
+                <div class="col-lg-5">
+                    <div class="info-card">
+                        <h3>Our Purpose</h3>
+                        <p>This portal helps students complete the admission process digitally with clear tracking at every step.</p>
+                        <p>Admin can manage sessions, courses, students, document verification and enrolled student fee details.</p>
+                    </div>
+                </div>
+
+                <!-- Admission Workflow -->
+                <div class="col-lg-7">
+                    <div class="info-card">
+                        <h3>Admission Workflow</h3>
+                        <ul class="workflow-list">
+                            <li><span>1.</span> Login using student credentials</li>
+                            <li><span>2.</span> Fill basic information</li>
+                            <li><span>3.</span> Submit documents for verification</li>
+                            <li><span>4.</span> Complete fee payment</li>
+                            <li><span>5.</span> Enrollment confirmation</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 pe-lg-5">
+                    <div class="footer-logo"><i class="fa-solid fa-seedling"></i></div>
+                    <h5>Biotech Park</h5>
+                    <p>A premium online admission portal for student registration, document verification, course enrollment and fee tracking.</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'courses' %}">Courses</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'student_login' %}">Login</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-title">Portal Access</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'student_login' %}">Login</a></li>
+                        <li><a href="#">Admin Portal</a></li>
+                        <li><a href="{% url 'courses' %}">Available Courses</a></li>
+                        <li><a href="#">Verification Process</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <ul class="contact-info list-unstyled">
+                        <li><i class="fa-solid fa-location-dot"></i> Biotech Park, Lucknow</li>
+                        <li><i class="fa-solid fa-envelope"></i> info@biotechpark.org.in</li>
+                        <li><i class="fa-solid fa-phone"></i> +91-0000000000</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 Biotech Park Admission Portal. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

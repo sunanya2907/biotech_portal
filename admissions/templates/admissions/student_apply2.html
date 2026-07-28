@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Step 2 - Biotech Park</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #eaf3f0; margin: 0; color: #333; overflow-x: hidden; }
+        :root { --admin-sidebar-bg: #1fa299; --admin-sidebar-hover: #168a82; --main-yellow: #f4c561; --text-dark: #111; }
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        .sidebar { width: 270px; background-color: var(--admin-sidebar-bg); color: white; display: flex; flex-direction: column; position: fixed; height: 100vh; overflow-y: auto; }
+        .sidebar-brand { padding: 25px 20px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .brand-icon { width: 40px; height: 40px; background-color: var(--main-yellow); color: var(--text-dark); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 20px; }
+        .brand-text h4 { font-size: 16px; font-weight: 800; margin: 0; color: white; }
+        .student-profile { padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 15px; }
+        .student-profile p { margin: 0; font-size: 12px; color: #eaf3f0; }
+        .student-profile strong { display: block; font-size: 14px; font-weight: 600; color: white; }
+        .nav-section-title { font-size: 11px; font-weight: 800; color: var(--main-yellow); text-transform: uppercase; padding: 15px 20px 5px 20px; }
+        .sidebar-nav { list-style: none; padding: 0; margin: 0; }
+        .nav-link-main { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; padding: 12px 20px; font-size: 14px; font-weight: 500; transition: 0.3s; }
+        .nav-link-main i { font-size: 16px; width: 20px; text-align: center; color: var(--main-yellow); }
+        .nav-link-main:hover, .nav-link-main.active-main { background-color: var(--admin-sidebar-hover); border-radius: 0 20px 20px 0; font-weight: 600; }
+        .main-content { margin-left: 270px; padding: 30px 40px; flex-grow: 1; }
+        .card { background: white; border-radius: 15px; padding: 35px 40px; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .card h2 { font-size: 22px; font-weight: 800; margin-bottom: 5px; color: #111; }
+        .card p.text-muted { font-size: 14px; margin-bottom: 30px; color: #666 !important; }
+        .form-label { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #111; }
+        .form-control { border-radius: 8px; padding: 12px; border: 1px solid #e1e8e5; font-size: 14px; }
+        .btn-custom-primary { background-color: #0f523f; color: white; font-weight: 600; padding: 12px 30px; border-radius: 8px; border: none; transition: 0.3s; margin-top: 15px; }
+        .btn-custom-primary:hover { background-color: #166b53; color: white; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>
+                <div class="brand-text"><h4>Biotech Park</h4></div>
+            </div>
+            <div class="student-profile">
+                <p>User</p><strong>user@gmail.com</strong>
+            </div>
+            <div class="nav-section-title">STUDENT MENU</div>
+            <ul class="sidebar-nav">
+                <li><a href="{% url 'student_dashboard' %}" class="nav-link-main"><i class="fa-solid fa-scale-balanced"></i> Dashboard</a></li>
+                <li><a href="{% url 'student_apply_step1' %}" class="nav-link-main active-main"><i class="fa-solid fa-pen-to-square"></i> Apply Now</a></li>
+                <li><a href="{% url 'student_fees_payment' %}" class="nav-link-main"><i class="fa-regular fa-credit-card"></i> Fees Payment</a></li>
+                <a href="{% url 'student_enrolled_course' %}" class="btn-action"><i class="fa-solid fa-user-graduate"></i> Enrolled Course</a>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="card">
+                <h2>Step 2: Document Upload</h2>
+                <p class="text-muted">Basic information complete ho chuki hai. Ab documents upload karo.</p>
+                
+                <!-- Notice the enctype! Crucial for file uploads from your Screenshot 501 -->
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">High School %</label>
+                            <input type="text" class="form-control" name="highschool" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Intermediate %</label>
+                            <input type="text" class="form-control" name="intermediate" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Aadhar Pic</label>
+                            <input type="file" class="form-control" name="aadhar_pic" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">HS Marksheet</label>
+                            <input type="file" class="form-control" name="hsmarksheet" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Inter Marksheet</label>
+                            <input type="file" class="form-control" name="intermarksheet" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Photo</label>
+                            <input type="file" class="form-control" name="photo" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Signature</label>
+                            <input type="file" class="form-control" name="signature" required>
+                        </div>
+                        
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn-custom-primary"><i class="fa-solid fa-cloud-arrow-up"></i> Upload & Proceed to Payment</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

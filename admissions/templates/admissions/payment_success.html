@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful | Biotech Park</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #eaf6f3; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .success-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 450px;
+            width: 100%;
+        }
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #e8f5e9;
+            color: #145940;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            margin: 0 auto 20px auto;
+        }
+        h2 { color: #0b261b; font-weight: 800; margin-bottom: 10px; }
+        p { color: #6b857c; font-size: 14px; margin-bottom: 30px; }
+        .transaction-id {
+            background: #f8faf9;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed #c8e6c9;
+            font-family: monospace;
+            font-size: 14px;
+            color: #145940;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .btn-continue {
+            background-color: #1da392;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-continue:hover { background-color: #158274; }
+    </style>
+</head>
+<body>
+
+    <div class="success-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <h2>Payment Successful!</h2>
+        <p>Your dummy payment of ₹ 345 has been processed successfully.</p>
+        
+        <div class="transaction-id">
+            TXN-DUMMY-9F1B58599
+        </div>
+        
+        <!-- Redirects them to the final enrolled course page -->
+        <a href="{% url 'student_enrolled_course' %}" class="btn-continue">View Enrolled Course</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+from django.urls import path
+from django.contrib.auth import views as auth_views
+from django.views.generic import TemplateView
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('login/', TemplateView.as_view(template_name='admissions/login.html'), name='login'),
+    path('student-login/', auth_views.LoginView.as_view(template_name='admissions/student_login.html'), name='student_login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('admin-login/', views.custom_admin_login, name='custom_admin_login'),
+    path('admin-logout/', views.admin_logout, name='admin_logout'),
+    path('admindashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('addsession/', views.add_session, name='add_session'),
+    path('showsession/', views.show_session, name='show_session'),
+    path('addcourse/', views.add_course, name='add_course'),
+    path('show_courses/', views.show_courses, name='show_courses'),
+    path('manage_session/', views.manage_session, name='manage_session'),
+    path('add_student/', views.add_student, name='add_student'),
+    path('show-students/', views.show_students, name='show_students'),
+    path('student_login/', views.student_login, name='student_login'),
+    path('studentdashboard/', views.student_dashboard, name='student_dashboard'),
+    path('student_apply_now/', views.student_apply_now, name='student_apply_now'),
+    path('student_fees_payment/', views.student_fees_payment, name='student_fees_payment'),
+    path('student_enrolled_course/', views.student_enrolled_course, name='student_enrolled_course'),
+    path('student_logout/', views.student_logout, name='student_logout'),
+    path('verified_student/', views.verified_student, name='verified_student'),
+    path('pending_verification/', views.pending_verification, name='pending_verification'),
+    path('process_dummy_payment/', views.process_dummy_payment, name='process_dummy_payment'),
+    path('payment_success/', views.payment_success, name='payment_success'),
+    path('dummy_payment_gateway/', views.dummy_payment_gateway, name='dummy_payment_gateway'),
+    path('dummy_payment_otp/', views.dummy_payment_otp, name='dummy_payment_otp'),
+    path('payment_success/', views.payment_success, name='payment_success'),
+    path('student_apply_step1/', views.student_apply_step1, name='student_apply_step1'),
+    path('student_apply_step2/', views.student_apply_step2, name='student_apply_step2'),
+    path('enrolled_student/', views.enrolled_student, name='enrolled_student'),
+    path('courses/', views.courses, name='courses'),
+    path('about/', views.about, name='about'),
+    path('contact/', views.contact, name='contact'),
+    path('edit_course/<int:id>/', views.edit_course, name='edit_course'),
+    path('delete_course/<int:id>/', views.delete_course, name='delete_course'),
+]
