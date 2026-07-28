@@ -26,8 +26,7 @@ SECRET_KEY = 'django-insecure-8p*hqt6%ny%&k^_n2fgvcc6!1q2bo@x^(1oc-0f(d^n(&-ih_+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ['biotech-portal.onrender.com', '127.0.0.1', 'localhost']
 
 # Application definition
 
